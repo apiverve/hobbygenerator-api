@@ -1,0 +1,90 @@
+openapi: 3.0.4
+info:
+  title: Random Hobby Generator
+  description: >-
+    Random Hobby Generator returns a random hobby from a curated list of 162
+    hobbies, optionally from one category: creative, crafts, collecting, sports,
+    outdoors, nature, games, music, food, learning, technology, fitness,
+    performing or social. Paid plans add a short description and whether each
+    hobby is indoor or outdoor, its cost, whether it is done solo or in a group
+    and how hard it is to start, plus up to 10 hobbies per call.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/hobbygenerator:
+    get:
+      summary: Random Hobby Generator
+      description: Get random hobby ideas, optionally from one category
+      operationId: hobbygenerator
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Category to pick from
+          example: crafts
+        - name: count
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Number of distinct hobbies to return (1-10)
+          example: 3
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  category: crafts
+                  count: 1
+                  hobbies:
+                    - id: hb_5gy3x3qk
+                      name: Wood carving
+                      category: crafts
+                      description: >-
+                        Shaping figures, spoons and reliefs from a block of wood
+                        with knives and gouges.
+                      setting: indoor
+                      cost: low
+                      social: solo
+                      difficulty: moderate
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
