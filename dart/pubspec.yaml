@@ -1,0 +1,16 @@
+name: apiverve_hobbygenerator
+description: "Random Hobby Generator returns a random hobby from a curated list of 162 hobbies, optionally from one category: creative, crafts, collecting, sports, outdoors, nature, games, music, food, learning, technology, fitness, performing or social. Paid plans add a short description and whether each hobby is indoor or outdoor, its cost, whether it is done solo or in a group and how hard it is to start, plus up to 10 hobbies per call."
+version: 1.2.8
+homepage: https://apiverve.com/marketplace/hobbygenerator?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/hobbygenerator-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
